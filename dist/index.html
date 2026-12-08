@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11131c">
+<title>雾幕林 · 狼人推理</title>
+<meta name="description" content="九人狼人推理游戏。夜幕之下，寻找隐藏在村庄里的狼人。">
+<link rel="stylesheet" href="style.css"><script defer src="game.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="branding"><span class="brand-icon" id="brand-icon" aria-hidden="true"></span><div><strong>雾幕林</strong><small>狼人推理</small></div></div>
+  <span class="header-mode"><i></i> 经典九人局</span>
+  <div class="header-actions"><button class="ghost" id="rules">游戏规则</button><button class="outline" id="restart">新对局</button></div>
+</header>
+<main class="layout">
+  <aside class="left" aria-label="身份与阶段">
+    <section class="panel identity">
+      <div class="panel-title"><h2 id="identity-title">我的身份</h2><span class="private" id="private-label">身份可选</span></div>
+      <div class="role-art" id="role-art"></div>
+      <div class="role-copy"><strong id="role-name"></strong><span id="role-team"></span><p id="role-description"></p></div>
+      <label class="role-choose" id="role-choose"><span>开局身份</span><select id="role-choice" aria-label="开局身份"><option value="seer">预言家</option><option value="random">随机身份</option><option value="wolf">狼人</option><option value="witch">女巫</option><option value="guard">守卫</option><option value="villager">村民</option></select></label>
+      <div id="role-extra" class="role-extra"></div>
+    </section>
+    <section class="panel progress">
+      <div class="panel-title"><h2>对局阶段</h2></div>
+      <ol id="stages"><li data-stage="night"><span>☾</span> 夜间行动</li><li data-stage="talk"><span>☼</span> 白天发言</li><li data-stage="vote"><span>◇</span> 投票放逐</li></ol>
+    </section>
+  </aside>
+  <section class="center" aria-label="狼人推理牌桌">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="current"><span></span><b id="hero-status">等待开局</b></div>
+        <h1 id="hero-title">月下之宴</h1>
+        <p id="hero-text">雾起时，九位村民走进同一间议事厅。</p>
+        <div class="controls" id="controls"></div>
+      </div>
+      <div class="corner top-left" aria-hidden="true"></div><div class="corner bottom-right" aria-hidden="true"></div>
+    </section>
+    <section class="table" aria-label="在场玩家">
+      <div class="table-head"><h2>村民议席</h2><span id="alive"></span></div>
+      <div class="seats" id="seats"></div>
+    </section>
+  </section>
+  <aside class="right" aria-label="记录与阵营">
+    <section class="panel journal">
+      <div class="panel-title"><h2>村庄纪事</h2><span id="round" class="private">序幕</span></div>
+      <div class="tabs" role="group" aria-label="记录类型"><button id="public-tab" aria-pressed="true">公开记录</button><button id="private-tab" aria-pressed="false">我的线索</button></div>
+      <div id="log" class="log" role="log" aria-live="polite"></div>
+    </section>
+    <section class="panel lineup">
+      <div class="panel-title"><h2>阵营配置</h2></div>
+      <div class="lineup-row"><span><i class="dot wolf"></i> 狼人阵营</span><strong>2</strong></div>
+      <div class="lineup-sub">狼人 ×2</div>
+      <div class="lineup-row"><span><i class="dot village"></i> 好人阵营</span><strong>7</strong></div>
+      <div class="lineup-sub">村民 ×4 · 预言家 · 女巫 · 守卫</div>
+    </section>
+  </aside>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+</body>
+</html>
